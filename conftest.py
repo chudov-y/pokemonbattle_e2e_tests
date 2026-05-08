@@ -7,6 +7,8 @@ from data.test_trainer_data import TEST_TRAINER_ID
 from helpers.api_helpers import PremiumAPI
 from locators.login_page_locators import LoginPageLocators
 from locators.pokemon_list_locators import PokemonListLocators
+from pages.login_page import LoginPage
+from pages.pokemons_page import PokemonsPage
 
 
 @pytest.fixture
@@ -17,14 +19,14 @@ def driver():
 
 @pytest.fixture
 def authorized_user(driver):
-    driver.implicitly_wait(2)
-    driver.get("https://pokemonbattle.ru/")
-    driver.find_element(*LoginPageLocators.login_input).send_keys(os.getenv("LOGIN"))
-    driver.find_element(*LoginPageLocators.password_input).send_keys(os.getenv("PASSWORD"))
-    driver.find_element(*LoginPageLocators.login_button).click()
 
-    assert driver.find_element(*PokemonListLocators.trainer_card_id).text == TEST_TRAINER_ID
-    assert driver.current_url == "https://pokemonbattle.ru/"
+    login_page = LoginPage(driver)
+    login_page.open_page()
+    login_page.login()
+
+    pokemons_page = PokemonsPage(driver)
+    assert pokemons_page.find(pokemons_page.TRAINER_CARD_ID).text == TEST_TRAINER_ID
+    assert pokemons_page.driver.current_url == pokemons_page.URL
 
     yield driver
 
