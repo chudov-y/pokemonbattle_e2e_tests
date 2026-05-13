@@ -17,6 +17,9 @@ class PremiumPage(BasePage):
     CANCEL_PREMIUM_BUTTON = (By.ID, 'cancel-premium')
     CANCEL_GO_PREMIUM_BUTTON = (By.ID, 'cancel-go-premium')
     CANCEL_PREMIUM_TITLE = (By.XPATH, "//div[contains(text(), 'Вы отменили подписку')]")
+    COST_DAYS = (By.CLASS_NAME, "k_skidka_premium")
+    PREMIUM_DAYS_DIV = (By.CLASS_NAME, "k_page_main_premium")
+    PAY_FORM = (By.CLASS_NAME, "payment_page_content")
 
 
     def __init__(self, driver):
@@ -38,3 +41,13 @@ class PremiumPage(BasePage):
         self.type(self.CARD_DATE_INPUT, card_data["card_actual"])
         self.type(self.CARD_CVV_INPUT, card_data["card_cvv"])
         self.type(self.CARD_NAME_INPUT, card_data["card_name"])
+
+    def wait_discount_visible(self): # дожидаемся что скидка полностью видна
+        self.wait.until(
+            lambda d: d.find_element(*self.COST_DAYS).get_attribute("style").strip() == ""
+        )
+
+    def scroll_to_element(self, by_locator: tuple[str, str]):
+        """Скролл до элемента"""
+        element = self.find(by_locator)
+        self.driver.execute_script("arguments[0].scrollIntoView();", element)
