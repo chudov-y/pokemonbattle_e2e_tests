@@ -1,1 +1,3 @@
-TEST_TRAINER_ID = '60453'
+import os
+
+TEST_TRAINER_ID = os.getenv("TEST_TRAINER_ID")
