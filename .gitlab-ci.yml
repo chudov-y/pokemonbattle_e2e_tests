@@ -1,6 +1,7 @@
 stages:
   - linters
   - tests
+  - final
 
 flake8:
   allow_failure: true
