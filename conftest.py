@@ -4,17 +4,26 @@ from pathlib import Path
 
 import os
 import pytest
-from selenium.webdriver import Chrome
 
 from data.test_trainer_data import TEST_TRAINER_ID
 from helpers.api_helpers import PremiumAPI
 from pages.login_page import LoginPage
 from pages.pokemons_page import PokemonsPage
+from selenium.webdriver import Chrome
+from selenium.webdriver.chrome.options import Options
 
 
 @pytest.fixture
 def driver():
-    driver = Chrome()
+    chrome_options = Options()
+
+    chrome_options.add_argument("--headless")
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
+    chrome_options.add_argument("--window-size=1920,1080")
+
+    driver = Chrome(options=chrome_options)
+
     yield driver
     driver.quit()
 
