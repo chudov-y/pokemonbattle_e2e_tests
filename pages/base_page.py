@@ -13,7 +13,9 @@ class BasePage:
         self.driver.get(url)
 
     def find(self, by_locator: tuple[str, str]):
-        return self.wait.until(EC.presence_of_element_located(by_locator))
+        return self.wait.until(
+            EC.visibility_of_element_located(by_locator)
+        )
 
     def click(self, by_locator: tuple[str, str]):
         elem = self.find(by_locator)
