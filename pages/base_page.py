@@ -5,7 +5,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 class BasePage:
     BASE_URL = "https://pokemonbattle.ru"
 
-    def __init__(self, driver, timeout=5):
+    def __init__(self, driver, timeout=20):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
 

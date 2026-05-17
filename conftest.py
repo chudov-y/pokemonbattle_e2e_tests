@@ -20,6 +20,7 @@ def driver():
     chrome_options.add_argument("--headless")
     chrome_options.add_argument("--no-sandbox")
     chrome_options.add_argument("--disable-dev-shm-usage")
+    chrome_options.add_argument("--disable-gpu")
     chrome_options.add_argument("--window-size=1920,1080")
 
     driver = Chrome(options=chrome_options)
@@ -35,7 +36,12 @@ def authorized_user(driver):
     login_page.login()
 
     pokemons_page = PokemonsPage(driver)
-    assert pokemons_page.find(pokemons_page.TRAINER_CARD_ID).text == TEST_TRAINER_ID
+
+    trainer_card = pokemons_page.find(
+        pokemons_page.TRAINER_CARD_ID
+    )
+
+    assert trainer_card.text == TEST_TRAINER_ID
     assert pokemons_page.driver.current_url == pokemons_page.URL
 
     yield driver
