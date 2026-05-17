@@ -1,4 +1,4 @@
-import sys, os, io, pytest
+import sys, io
 from PIL import Image, ImageChops
 from pathlib import Path
 
