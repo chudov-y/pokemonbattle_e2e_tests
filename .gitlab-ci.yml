@@ -34,6 +34,12 @@ pylint:
     - echo "Запуск pylint"
     - pylint . > pylint-report.txt
 
+  artifacts:
+    when: always
+    paths:
+      - pylint-report.txt
+    expire_in: 7 days
+
 ruff:
   allow_failure: true
   stage: linters
@@ -49,12 +55,6 @@ ruff:
   script:
     - echo "Запуск ruff"
     - ruff check .
-
-  artifacts:
-    when: always
-    paths:
-      - pylint-report.txt
-    expire_in: 7 days
 
 tests:
   stage: tests
