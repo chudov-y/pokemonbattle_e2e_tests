@@ -1,20 +1,30 @@
-import sys, os, io, pytest
+import sys, io
 from PIL import Image, ImageChops
 from pathlib import Path
 
 import os
 import pytest
-from selenium.webdriver import Chrome
 
 from data.test_trainer_data import TEST_TRAINER_ID
 from helpers.api_helpers import PremiumAPI
 from pages.login_page import LoginPage
 from pages.pokemons_page import PokemonsPage
+from selenium.webdriver import Chrome
+from selenium.webdriver.chrome.options import Options
 
 
 @pytest.fixture
 def driver():
-    driver = Chrome()
+    chrome_options = Options()
+
+    chrome_options.add_argument("--headless")
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
+    chrome_options.add_argument("--disable-gpu")
+    chrome_options.add_argument("--window-size=1920,1080")
+
+    driver = Chrome(options=chrome_options)
+
     yield driver
     driver.quit()
 
@@ -26,7 +36,12 @@ def authorized_user(driver):
     login_page.login()
 
     pokemons_page = PokemonsPage(driver)
-    assert pokemons_page.find(pokemons_page.TRAINER_CARD_ID).text == TEST_TRAINER_ID
+
+    trainer_card = pokemons_page.find(
+        pokemons_page.TRAINER_CARD_ID
+    )
+
+    assert trainer_card.text == TEST_TRAINER_ID
     assert pokemons_page.driver.current_url == pokemons_page.URL
 
     yield driver
